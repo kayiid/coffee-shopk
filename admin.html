@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>لوحة تحكم مقهى القهوة المميزة</title>
+   <style>
+       @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+       
+       :root {
+           --primary-brown: #4A0E0E;
+           --light-brown: #7A2C2C;
+           --accent-gold: #D4A574;
+           --light-bg: #F8F6F3;
+           --white: #FFFFFF;
+           --text-dark: #333333;
+           --shadow: 0 8px 25px rgba(0,0,0,0.15);
+           --shadow-light: 0 4px 15px rgba(0,0,0,0.1);
+           --radius: 15px;
+           --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+       }
+       
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+           font-family: 'Tajawal', sans-serif;
+       }
+       
+       body {
+           background: linear-gradient(135deg, var(--light-bg) 0%, #F0ECE5 100%);
+           color: var(--text-dark);
+           line-height: 1.6;
+           overflow-x: hidden;
+           min-height: 100vh;
+       }
+       
+       .container {
+           max-width: 1200px;
+           margin: 0 auto;
+           padding: 0 20px;
+       }
+       
+       /* Header Styles */
+       .header {
+           background: linear-gradient(135deg, var(--primary-brown) 0%, var(--light-brown) 100%);
+           padding: 25px 0;
+           text-align: center;
+           box-shadow: var(--shadow);
+           margin-bottom: 30px;
+       }
+       
+       .header h1 {
+           color: var(--white);
+           font-size: 28px;
+           font-weight: 700;
+       }
+       
+       /* Login Form */
+       .login-form {
+           max-width: 420px;
+           margin: 80px auto;
+           background: var(--white);
+           padding: 40px;
+           border-radius: 20px;
+           box-shadow: var(--shadow);
+           border: 1px solid rgba(212, 165, 116, 0.2);
+       }
+       
+       .login-title {
+           text-align: center;
+           margin-bottom: 35px;
+           color: var(--primary-brown);
+           font-size: 28px;
+           font-weight: 700;
+       }
+       
+       /* Admin Panel Styles */
+       .admin-panel {
+           display: none;
+           background: var(--white);
+           border-radius: var(--radius);
+           margin: 0 20px 30px;
+           box-shadow: var(--shadow);
+           overflow: hidden;
+       }
+       
+       .admin-header {
+           background: linear-gradient(135deg, var(--primary-brown) 0%, var(--light-brown) 100%);
+           color: var(--white);
+           padding: 25px 30px;
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+       }
+       
+       .admin-title {
+           font-size: 26px;
+           font-weight: 700;
+       }
+       
+       .logout-btn {
+           background: rgba(255,255,255,0.2);
+           color: var(--white);
+           border: none;
+           padding: 12px 20px;
+           border-radius: 25px;
+           cursor: pointer;
+           font-weight: 500;
+           transition: var(--transition);
+           backdrop-filter: blur(10px);
+       }
+       
+       .logout-btn:hover {
+           background: rgba(255,255,255,0.3);
+           transform: translateY(-2px);
+       }
+       
+       .admin-tabs {
+           display: flex;
+           background: #F8F6F3;
+           border-bottom: 1px solid #E5E2DD;
+           overflow-x: auto;
+           -webkit-overflow-scrolling: touch;
+       }
+       
+       .admin-tab {
+           flex: 1;
+           padding: 18px 15px;
+           background: none;
+           border: none;
+           font-size: 16px;
+           font-weight: 600;
+           color: var(--text-dark);
+           cursor: pointer;
+           border-bottom: 3px solid transparent;
+           transition: var(--transition);
+           white-space: nowrap;
+       }
+       
+       .admin-tab:hover {
+           background: rgba(212, 165, 116, 0.1);
+       }
+       
+       .admin-tab.active {
+           color: var(--primary-brown);
+           border-bottom-color: var(--accent-gold);
+           background: var(--white);
+       }
+       
+       .tab-content {
+           display: none;
+           padding: 30px;
+       }
+       
+       .tab-content.active {
+           display: block;
+       }
+       
+       /* Form Styles */
+       .form-group {
+           margin-bottom: 25px;
+       }
+       
+       .form-group label {
+           display: block;
+           margin-bottom: 10px;
+           font-weight: 600;
+           color: var(--text-dark);
+           font-size: 16px;
+       }
+       
+       .form-control {
+           width: 100%;
+           padding: 15px 20px;
+           border: 2px solid #E5E2DD;
+           border-radius: 12px;
+           font-size: 16px;
+           transition: var(--transition);
+           background: var(--white);
+       }
+       
+       .form-control:focus {
+           outline: none;
+           border-color: var(--accent-gold);
+           box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+       }
+       
+       .color-input-group {
+           display: flex;
+           align-items: center;
+           gap: 15px;
+       }
+       
+       .color-input {
+           width: 60px;
+           height: 60px;
+           border: none;
+           border-radius: 12px;
+           cursor: pointer;
+           box-shadow: var(--shadow-light);
+           transition: var(--transition);
+       }
+       
+       .color-input:hover {
+           transform: scale(1.05);
+       }
+       
+       .color-label {
+           flex: 1;
+           padding: 15px 20px;
+           background: var(--light-bg);
+           border-radius: 12px;
+           font-weight: 600;
+           text-align: center;
+       }
+       
+       .btn {
+           background: linear-gradient(135deg, var(--primary-brown) 0%, var(--light-brown) 100%);
+           color: var(--white);
+           border: none;
+           padding: 15px 25px;
+           border-radius: 12px;
+           font-size: 16px;
+           font-weight: 600;
+           cursor: pointer;
+           transition: var(--transition);
+           box-shadow: var(--shadow-light);
+       }
+       
+       .btn:hover {
+           transform: translateY(-2px);
+           box-shadow: var(--shadow);
+       }
+       
+       .btn-secondary {
+           background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+       }
+       
+       .btn-danger {
+           background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+       }
+       
+       .btn-success {
+           background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+       }
+       
+       /* Table Styles */
+       .table-container {
+           background: var(--white);
+           border-radius: var(--radius);
+           overflow: hidden;
+           box-shadow: var(--shadow-light);
+           margin-top: 25px;
+       }
+       
+       .table {
+           width: 100%;
+           border-collapse: collapse;
+       }
+       
+       .table th {
+           background: linear-gradient(135deg, var(--light-brown) 0%, var(--primary-brown) 100%);
+           color: var(--white);
+           padding: 18px 15px;
+           text-align: right;
+           font-weight: 600;
+           font-size: 16px;
+       }
+       
+       .table td {
+           padding: 15px;
+           text-align: right;
+           border-bottom: 1px solid #F0ECE5;
+           vertical-align: middle;
+       }
+       
+       .table tr:hover {
+           background: rgba(212, 165, 116, 0.05);
+       }
+       
+       .table-actions {
+           display: flex;
+           gap: 8px;
+           justify-content: center;
+       }
+       
+       .btn-sm {
+           padding: 8px 15px;
+           font-size: 14px;
+           border-radius: 8px;
+       }
+       
+       /* Image Upload */
+       .image-upload {
+           position: relative;
+           width: 180px;
+           height: 180px;
+           border: 3px dashed var(--accent-gold);
+           border-radius: var(--radius);
+           display: flex;
+           align-items: center;
+           justify-content: center;
+           cursor: pointer;
+           margin: 0 auto 20px;
+           overflow: hidden;
+           transition: var(--transition);
+           background: var(--light-bg);
+       }
+       
+       .image-upload:hover {
+           border-color: var(--primary-brown);
+           background: rgba(212, 165, 116, 0.1);
+       }
+       
+       .image-upload img {
+           max-width: 100%;
+           max-height: 100%;
+           object-fit: cover;
+           border-radius: 8px;
+           display: none;
+       }
+       
+       .image-upload img.show {
+           display: block;
+       }
+       
+       .image-upload input[type="file"] {
+           position: absolute;
+           width: 100%;
+           height: 100%;
+           top: 0;
+           right: 0;
+           opacity: 0;
+           cursor: pointer;
+       }
+       
+       .upload-text {
+           color: var(--text-dark);
+           text-align: center;
+           font-size: 14px;
+           font-weight: 500;
+       }
+       
+       .upload-text.hide {
+           display: none;
+       }
+       
+       /* Form Actions */
+       .form-actions {
+           display: flex;
+           gap: 15px;
+           flex-wrap: wrap;
+           margin-top: 25px;
+       }
+       
+       .form-actions .btn {
+           flex: 1;
+           min-width: 120px;
+       }
+       
+       /* Success Message */
+       .success-message {
+           background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+           color: #155724;
+           padding: 15px 20px;
+           border-radius: 12px;
+           margin-bottom: 20px;
+           border: 1px solid #c3e6cb;
+           display: none;
+       }
+       
+       .success-message.show {
+           display: block;
+           animation: slideDown 0.3s ease;
+       }
+       
+       @keyframes slideDown {
+           from {
+               opacity: 0;
+               transform: translateY(-10px);
+           }
+           to {
+               opacity: 1;
+               transform: translateY(0);
+           }
+       }
+       
+       /* Responsive */
+       @media (max-width: 768px) {
+           .container {
+               padding: 0 15px;
+           }
+           
+           .admin-panel {
+               margin: 0 10px;
+           }
+           
+           .admin-header {
+               padding: 15px 20px;
+           }
+           
+           .admin-title {
+               font-size: 22px;
+           }
+           
+           .admin-tab {
+               padding: 12px 8px;
+               font-size: 14px;
+           }
+           
+           .tab-content {
+               padding: 20px 15px;
+           }
+           
+           .table-container {
+               overflow-x: auto;
+               -webkit-overflow-scrolling: touch;
+           }
+           
+           .table {
+               min-width: 600px;
+           }
+           
+           .form-actions {
+               flex-direction: column;
+           }
+           
+           .form-actions .btn {
+               width: 100%;
+               margin-bottom: 10px;
+           }
+           
+           .table-actions {
+               flex-direction: column;
+               gap: 5px;
+           }
+           
+           .btn-sm {
+               padding: 6px 12px;
+               font-size: 12px;
+           }
+       }
+       
+       @media (max-width: 480px) {
+           .login-form {
+               margin: 40px 15px;
+               padding: 30px 25px;
+           }
+           
+           .tab-content {
+               padding: 20px;
+           }
+           
+           .admin-panel {
+               margin: 0 5px;
+           }
+           
+           .admin-header {
+               padding: 12px 15px;
+               flex-direction: column;
+               gap: 10px;
+           }
+           
+           .admin-title {
+               font-size: 20px;
+           }
+           
+           .logout-btn {
+               width: 100%;
+               padding: 10px;
+               justify-content: center;
+           }
+           
+           .admin-tabs {
+               overflow-x: auto;
+               -webkit-overflow-scrolling: touch;
+           }
+           
+           .admin-tab {
+               min-width: 100px;
+           }
+           
+           .tab-content {
+               padding: 15px 10px;
+           }
+           
+           /* تحسين الجداول للشاشات الصغيرة جداً */
+           .table th, .table td {
+               padding: 10px 5px;
+               font-size: 14px;
+           }
+           
+           .table th {
+               font-size: 12px;
+           }
+           
+           /* تحسين الأزرار في الجداول */
+           .table-actions {
+               flex-direction: row;
+               justify-content: center;
+           }
+           
+           .btn-sm {
+               padding: 5px 10px;
+               font-size: 12px;
+           }
+       }
+       
+       /* Utility Classes */
+       .text-center { text-align: center; }
+       .mt-20 { margin-top: 20px; }
+       .mb-20 { margin-bottom: 20px; }
+       .d-none { display: none; }
+       .d-flex { display: flex; }
+       .justify-between { justify-content: space-between; }
+       .align-center { align-items: center; }
+       .gap-10 { gap: 10px; }
+       .gap-15 { gap: 15px; }
+   </style>
+</head>
+<body>
+   <div class="header">
+       <div class="container">
+           <h1>لوحة تحكم مقهى القهوة المميزة</h1>
+       </div>
+   </div>
+   
+   <div class="container">
+       <!-- Login Form -->
+       <div id="login-form" class="login-form">
+           <h2 class="login-title">تسجيل الدخول</h2>
+           
+           <div class="form-group">
+               <label for="email">البريد الإلكتروني</label>
+               <input type="email" id="email" class="form-control" placeholder="أدخل بريدك الإلكتروني">
+           </div>
+           
+           <div class="form-group">
+               <label for="password">كلمة المرور</label>
+               <input type="password" id="password" class="form-control" placeholder="أدخل كلمة المرور">
+           </div>
+           
+           <button class="btn" id="login-btn" style="width: 100%;">
+               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                   <path d="m15 3 6 6-6 6"></path>
+                   <path d="M10 21V7"></path>
+                   <path d="M21 9H10"></path>
+               </svg>
+               تسجيل الدخول
+           </button>
+       </div>
+       
+       <!-- Admin Panel -->
+       <div id="admin-panel" class="admin-panel">
+           <div class="admin-header">
+               <h1 class="admin-title">لوحة التحكم</h1>
+               <button class="logout-btn" id="logout-btn">
+                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                       <path d="m9 21 6-6-6-6"></path>
+                       <path d="M20 12H10"></path>
+                       <path d="M6 4v16"></path>
+                   </svg>
+                   تسجيل الخروج
+               </button>
+           </div>
+           
+           <div class="admin-tabs">
+               <button class="admin-tab active" data-tab="sections">الأقسام</button>
+               <button class="admin-tab" data-tab="products">المنتجات</button>
+               <button class="admin-tab" data-tab="social">منصاتي</button>
+               <button class="admin-tab" data-tab="colors">الألوان</button>
+               <button class="admin-tab" data-tab="logo">الشعار</button>
+               <button class="admin-tab" data-tab="settings">الإعدادات</button>
+           </div>
+           
+           <!-- Sections Tab -->
+           <div class="tab-content active" id="sections-tab">
+               <h2 class="mb-20">إدارة الأقسام</h2>
+               
+               <div id="section-success" class="success-message">
+                   تم حفظ القسم بنجاح!
+               </div>
+               
+               <div class="form-group">
+                   <label for="section-name-input">اسم القسم</label>
+                   <input type="text" id="section-name-input" class="form-control" placeholder="أدخل اسم القسم الجديد">
+               </div>
+               
+               <div class="form-actions">
+                   <button class="btn" id="add-section-btn">
+                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                           <line x1="12" y1="5" x2="12" y2="19"></line>
+                           <line x1="5" y1="12" x2="19" y2="12"></line>
+                       </svg>
+                       إضافة قسم
+                   </button>
+                   <button class="btn btn-success d-none" id="update-section-btn">
+                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                           <polyline points="20,6 9,17 4,12"></polyline>
+                       </svg>
+                       تحديث القسم
+                   </button>
+                   <button class="btn btn-secondary d-none" id="cancel-section-btn">إلغاء</button>
+               </div>
+               
+               <div class="table-container">
+                   <table class="table">
+                       <thead>
+                           <tr>
+                               <th>الرقم</th>
+                               <th>اسم القسم</th>
+                               <th>عدد المنتجات</th>
+                               <th>الإجراءات</th>
+                           </tr>
+                       </thead>
+                       <tbody id="sections-table-body">
+                           <!-- Sections will be loaded here -->
+                       </tbody>
+                   </table>
+               </div>
+           </div>
+           
+           <!-- Products Tab -->
+           <div class="tab-content" id="products-tab">
+               <h2 class="mb-20">إدارة المنتجات</h2>
+               
+               <div id="product-success" class="success-message">
+                   تم حفظ المنتج بنجاح!
+               </div>
+               
+               <div class="form-group">
+                   <label for="product-name-input">اسم المنتج</label>
+                   <input type="text" id="product-name-input" class="form-control" placeholder="أدخل اسم المنتج">
+               </div>
+               
+               <div class="form-group">
+                   <label for="product-price-input">السعر (ريال سعودي)</label>
+                   <input type="text" id="product-price-input" class="form-control" placeholder="أدخل السعر" pattern="[0-9٠١٢٣٤٥٦٧٨٩.]+" inputmode="decimal">
+               </div>
+               
+               <div class="form-group">
+                   <label for="product-section-input">القسم</label>
+                   <select id="product-section-input" class="form-control">
+                       <option value="">اختر القسم</option>
+                   </select>
+               </div>
+               
+               <div class="form-group">
+                   <label>صورة المنتج</label>
+                   <div class="image-upload" id="product-image-upload">
+                       <img src="" alt="Product Image" id="product-image-preview">
+                       <input type="file" id="product-image-input" accept="image/*">
+                       <div class="upload-text" id="product-upload-text">انقر لرفع الصورة</div>
+                   </div>
+               </div>
+               
+               <div class="form-actions">
+                   <button class="btn" id="add-product-btn">
+                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                           <line x1="12" y1="5" x2="12" y2="19"></line>
+                           <line x1="5" y1="12" x2="19" y2="12"></line>
+                       </svg>
+                       إضافة منتج
+                   </button>
+                   <button class="btn btn-success d-none" id="update-product-btn">
+                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                           <polyline points="20,6 9,17 4,12"></polyline>
+                       </svg>
+                       تحديث المنتج
+                   </button>
+                   <button class="btn btn-secondary d-none" id="cancel-product-btn">إلغاء</button>
+               </div>
+               
+               <div class="table-container">
+                   <table class="table">
+                       <thead>
+                           <tr>
+                               <th>الرقم</th>
+                               <th>اسم المنتج</th>
+                               <th>السعر</th>
+                               <th>القسم</th>
+                               <th>الإجراءات</th>
+                           </tr>
+                       </thead>
+                       <tbody id="products-table-body">
+                           <!-- Products will be loaded here -->
+                       </tbody>
+                   </table>
+               </div>
+           </div>
+           
+           <!-- Social Media Tab -->
+           <div class="tab-content" id="social-tab">
+               <h2 class="mb-20">إدارة وسائل التواصل الاجتماعي</h2>
+               
+               <div id="social-success" class="success-message">
+                   تم حفظ وسائل التواصل الاجتماعي بنجاح!
+               </div>
+               
+               <div class="form-group">
+                   <label for="social-platform-input">المنصة</label>
+                   <select id="social-platform-input" class="form-control">
+                       <option value="">اختر المنصة</option>
+                       <option value="instagram">إنستقرام</option>
+                       <option value="snapchat">سناب شات</option>
+                       <option value="whatsapp">واتساب</option>
+                       <option value="twitter">تويتر</option>
+                       <option value="facebook">فيسبوك</option>
+                       <option value="tiktok">تيك توك</option>
+                   </select>
+               </div>
+               
+               <div class="form-group">
+                   <label for="social-url-input">الرابط</label>
+                   <input type="text" id="social-url-input" class="form-control" placeholder="أدخل رابط الحساب أو رقم الهاتف">
+               </div>
+               
+               <div class="form-actions">
+                   <button class="btn" id="add-social-btn">
+                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                           <line x1="12" y1="5" x2="12" y2="19"></line>
+                           <line x1="5" y1="12" x2="19" y2="12"></line>
+                       </svg>
+                       إضافة منصة
+                   </button>
+                   <button class="btn btn-success d-none" id="update-social-btn">
+                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                           <polyline points="20,6 9,17 4,12"></polyline>
+                       </svg>
+                       تحديث المنصة
+                   </button>
+                   <button class="btn btn-secondary d-none" id="cancel-social-btn">إلغاء</button>
+               </div>
+               
+               <div class="table-container">
+                   <table class="table">
+                       <thead>
+                           <tr>
+                               <th>الرقم</th>
+                               <th>المنصة</th>
+                               <th>الرابط</th>
+                               <th>الإجراءات</th>
+                           </tr>
+                       </thead>
+                       <tbody id="social-table-body">
+                           <!-- Social media links will be loaded here -->
+                       </tbody>
+                   </table>
+               </div>
+           </div>
+           
+           <!-- Colors Tab -->
+           <div class="tab-content" id="colors-tab">
+               <h2 class="mb-20">إدارة ألوان الموقع</h2>
+               
+               <div id="colors-success" class="success-message">
+                   تم تحديث الألوان بنجاح!
+               </div>
+               
+               <div class="form-group">
+                   <label>اللون الأساسي (البني الداكن)</label>
+                   <div class="color-input-group">
+                       <input type="color" id="primary-brown-input" class="color-input" value="#4A0E0E">
+                       <div class="color-label" id="primary-brown-label">#4A0E0E</div>
+                   </div>
+               </div>
+               
+               <div class="form-group">
+                   <label>اللون الثانوي (البني الفاتح)</label>
+                   <div class="color-input-group">
+                       <input type="color" id="light-brown-input" class="color-input" value="#7A2C2C">
+                       <div class="color-label" id="light-brown-label">#7A2C2C</div>
+                   </div>
+               </div>
+               
+               <div class="form-group">
+                   <label>لون التمييز (الذهبي)</label>
+                   <div class="color-input-group">
+                       <input type="color" id="accent-gold-input" class="color-input" value="#D4A574">
+                       <div class="color-label" id="accent-gold-label">#D4A574</div>
+                   </div>
+               </div>
+               
+               <div class="form-group">
+                   <label>لون الخلفية الفاتح</label>
+                   <div class="color-input-group">
+                       <input type="color" id="light-bg-input" class="color-input" value="#F8F6F3">
+                       <div class="color-label" id="light-bg-label">#F8F6F3</div>
+                   </div>
+               </div>
+               
+               <div class="form-group">
+                   <label>لون النص الرئيسي</label>
+                   <div class="color-input-group">
+                       <input type="color" id="text-dark-input" class="color-input" value="#333333">
+                       <div class="color-label" id="text-dark-label">#333333</div>
+                   </div>
+               </div>
+               
+               <div class="form-actions">
+                   <button class="btn btn-success" id="update-colors-btn">
+                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                           <polyline points="20,6 9,17 4,12"></polyline>
+                       </svg>
+                       تحديث الألوان
+                   </button>
+                   <button class="btn btn-secondary" id="reset-colors-btn">
+                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                           <polyline points="1,4 10,15 23,4"></polyline>
+                       </svg>
+                       استعادة الافتراضي
+                   </button>
+               </div>
+           </div>
+           
+           <!-- Logo Tab -->
+           <div class="tab-content" id="logo-tab">
+               <h2 class="mb-20">إدارة الشعار</h2>
+               
+               <div id="logo-success" class="success-message">
+                   تم تحديث الشعار بنجاح!
+               </div>
+               
+               <div class="form-group text-center">
+                   <label>الشعار الحالي</label>
+                   <div class="image-upload" id="logo-image-upload">
+                       <img src="" alt="Logo" id="logo-preview">
+                       <input type="file" id="logo-image-input" accept="image/*">
+                       <div class="upload-text" id="logo-upload-text">انقر لتغيير الشعار</div>
+                   </div>
+               </div>
+               
+               <div class="text-center">
+                   <button class="btn btn-success" id="update-logo-btn">
+                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                           <polyline points="20,6 9,17 4,12"></polyline>
+                       </svg>
+                       تحديث الشعار
+                   </button>
+               </div>
+           </div>
+           
+           <!-- Settings Tab -->
+           <div class="tab-content" id="settings-tab">
+               <h2 class="mb-20">إعدادات الحساب</h2>
+               
+               <div id="email-success" class="success-message">
+                   تم تغيير البريد الإلكتروني بنجاح!
+               </div>
+               
+               <div id="settings-success" class="success-message">
+                   تم تغيير كلمة المرور بنجاح!
+               </div>
+               
+               <div class="form-group">
+                   <label for="admin-email">البريد الإلكتروني</label>
+                   <input type="email" id="admin-email" class="form-control" placeholder="أدخل بريدك الإلكتروني الجديد">
+               </div>
+               
+               <button class="btn btn-success mb-20" id="change-email-btn">
+                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                       <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                       <polyline points="22,6 12,13 2,6"></polyline>
+                   </svg>
+                   تحديث البريد الإلكتروني
+               </button>
+               
+               <hr style="border: none; border-top: 1px solid #eee; margin: 30px 0;">
+               
+               <div class="form-group">
+                   <label for="current-password">كلمة المرور الحالية</label>
+                   <input type="password" id="current-password" class="form-control" placeholder="أدخل كلمة المرور الحالية">
+               </div>
+               
+               <div class="form-group">
+                   <label for="new-password">كلمة المرور الجديدة</label>
+                   <input type="password" id="new-password" class="form-control" placeholder="أدخل كلمة المرور الجديدة">
+               </div>
+               
+               <div class="form-group">
+                   <label for="confirm-password">تأكيد كلمة المرور</label>
+                   <input type="password" id="confirm-password" class="form-control" placeholder="أعد إدخال كلمة المرور الجديدة">
+               </div>
+               
+               <button class="btn btn-success" id="change-password-btn">
+                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px;">
+                       <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                       <circle cx="12" cy="16" r="1"></circle>
+                       <path d="m7 11 V7a5 5 0 0 1 10 0v4"></path>
+                   </svg>
+                   تغيير كلمة المرور
+               </button>
+           </div>
+       </div>
+   </div>
+   
+   <script>
+       // Initial Data
+       const initialSections = [
+           { id: 1, name: 'مشروبات باردة' },
+           { id: 2, name: 'مشروبات ساخنة' },
+           { id: 3, name: 'الحلويات' },
+           { id: 4, name: 'وجبات خفيفة' }
+       ];
+       
+       const initialProducts = [
+           { id: 1, name: 'قهوة مثلجة', price: 12, sectionId: 1, image: 'https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=400' },
+           { id: 2, name: 'فراپيه الكراميل', price: 15, sectionId: 1, image: 'https://images.pexels.com/photos/894695/pexels-photo-894695.jpeg?auto=compress&cs=tinysrgb&w=400' },
+           { id: 3, name: 'آيس لاتيه', price: 14, sectionId: 1, image: 'https://images.pexels.com/photos/1120734/pexels-photo-1120734.jpeg?auto=compress&cs=tinysrgb&w=400' },
+           { id: 4, name: 'موكا مثلج', price: 16, sectionId: 1, image: 'https://images.pexels.com/photos/1906435/pexels-photo-1906435.jpeg?auto=compress&cs=tinysrgb&w=400' },
+           { id: 5, name: 'إسبريسو', price: 10, sectionId: 2, image: 'https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=400' },
+           { id: 6, name: 'كابتشينو', price: 12, sectionId: 2, image: 'https://images.pexels.com/photos/851555/pexels-photo-851555.jpeg?auto=compress&cs=tinysrgb&w=400' },
+           { id: 7, name: 'لاتيه', price: 13, sectionId: 2, image: 'https://images.pexels.com/photos/324028/pexels-photo-324028.jpeg?auto=compress&cs=tinysrgb&w=400' },
+           { id: 8, name: 'أمريكانو', price: 9, sectionId: 2, image: 'https://images.pexels.com/photos/1276235/pexels-photo-1276235.jpeg?auto=compress&cs=tinysrgb&w=400' },
+           { id: 9, name: 'تشيز كيك التوت', price: 18, sectionId: 3, image: 'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=400' },
+           { id: 10, name: 'كرواسان بالشوكولاتة', price: 15, sectionId: 3, image: 'https://images.pexels.com/photos/2638026/pexels-photo-2638026.jpeg?auto=compress&cs=tinysrgb&w=400' },
+           { id: 11, name: 'كيك القهوة', price: 20, sectionId: 3, image: 'https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=400' },
+           { id: 12, name: 'ساندويش كلوب', price: 22, sectionId: 4, image: 'https://images.pexels.com/photos/1633578/pexels-photo-1633578.jpeg?auto=compress&cs=tinysrgb&w=400' }
+       ];
+       
+       const initialSocialMedia = [
+           { id: 1, platform: 'instagram', url: 'https://instagram.com/example' },
+           { id: 2, platform: 'snapchat', url: 'https://snapchat.com/add/example' }
+       ];
+       
+       const initialLogo = 'https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=150';
+       
+       // Initial Colors
+       const initialColors = {
+           primaryBrown: '#4A0E0E',
+           lightBrown: '#7A2C2C',
+           accentGold: '#D4A574',
+           lightBg: '#F8F6F3',
+           textDark: '#333333'
+       };
+       
+       // Initial Admin Credentials
+       const initialAdminCredentials = {
+           email: 'admin@example.com',
+           password: 'admin123'
+       };
+       
+       // Application State
+       let sections = [];
+       let products = [];
+       let socialMedia = [];
+       let logoImage = '';
+       let colors = {};
+       let adminCredentials = {};
+       let isLoggedIn = false;
+       let adminTab = 'sections';
+       let editingSection = null;
+       let editingProduct = null;
+       let editingSocial = null;
+       
+       // DOM Elements
+       const loginForm = document.getElementById('login-form');
+       const adminPanel = document.getElementById('admin-panel');
+       
+       // Initialize Application
+       document.addEventListener('DOMContentLoaded', function() {
+           loadFromStorage();
+           setupEventListeners();
+           
+           // Check login status
+           if (isLoggedIn) {
+               showView('admin');
+           } else {
+               showView('login');
+           }
+           
+           if (isLoggedIn) {
+               loadAdminData();
+           }
+       });
+       
+       // Local Storage Functions
+       function saveToStorage() {
+           localStorage.setItem('coffee_shop_sections', JSON.stringify(sections));
+           localStorage.setItem('coffee_shop_products', JSON.stringify(products));
+           localStorage.setItem('coffee_shop_social_media', JSON.stringify(socialMedia));
+           localStorage.setItem('coffee_shop_logo', logoImage);
+           localStorage.setItem('coffee_shop_colors', JSON.stringify(colors));
+           localStorage.setItem('coffee_shop_admin_credentials', JSON.stringify(adminCredentials));
+       }
+       
+       function loadFromStorage() {
+           const savedSections = localStorage.getItem('coffee_shop_sections');
+           const savedProducts = localStorage.getItem('coffee_shop_products');
+           const savedSocialMedia = localStorage.getItem('coffee_shop_social_media');
+           const savedLogo = localStorage.getItem('coffee_shop_logo');
+           const savedColors = localStorage.getItem('coffee_shop_colors');
+           const savedAdminCredentials = localStorage.getItem('coffee_shop_admin_credentials');
+           
+           sections = savedSections ? JSON.parse(savedSections) : [...initialSections];
+           products = savedProducts ? JSON.parse(savedProducts) : [...initialProducts];
+           socialMedia = savedSocialMedia ? JSON.parse(savedSocialMedia) : [...initialSocialMedia];
+           logoImage = savedLogo || initialLogo;
+           colors = savedColors ? JSON.parse(savedColors) : {...initialColors};
+           adminCredentials = savedAdminCredentials ? JSON.parse(savedAdminCredentials) : {...initialAdminCredentials};
+       }
+       
+       // Event Listeners Setup
+       function setupEventListeners() {
+           // Login
+           document.getElementById('login-btn').addEventListener('click', handleLogin);
+           
+           // Logout
+           document.getElementById('logout-btn').addEventListener('click', handleLogout);
+           
+           // Admin tabs
+           document.querySelectorAll('.admin-tab').forEach(tab => {
+               tab.addEventListener('click', function() {
+                   setAdminTab(this.getAttribute('data-tab'));
+               });
+           });
+           
+           // Section management
+           document.getElementById('add-section-btn').addEventListener('click', addSection);
+           document.getElementById('update-section-btn').addEventListener('click', updateSection);
+           document.getElementById('cancel-section-btn').addEventListener('click', cancelSectionEdit);
+           
+           // Product management
+           document.getElementById('add-product-btn').addEventListener('click', addProduct);
+           document.getElementById('update-product-btn').addEventListener('click', updateProduct);
+           document.getElementById('cancel-product-btn').addEventListener('click', cancelProductEdit);
+           
+           // Social media management
+           document.getElementById('add-social-btn').addEventListener('click', addSocialMedia);
+           document.getElementById('update-social-btn').addEventListener('click', updateSocialMedia);
+           document.getElementById('cancel-social-btn').addEventListener('click', cancelSocialMediaEdit);
+           
+           // Colors management
+           document.getElementById('update-colors-btn').addEventListener('click', updateColors);
+           document.getElementById('reset-colors-btn').addEventListener('click', resetColors);
+           
+           // Color inputs
+           document.getElementById('primary-brown-input').addEventListener('input', function() {
+               document.getElementById('primary-brown-label').textContent = this.value;
+           });
+           document.getElementById('light-brown-input').addEventListener('input', function() {
+               document.getElementById('light-brown-label').textContent = this.value;
+           });
+           document.getElementById('accent-gold-input').addEventListener('input', function() {
+               document.getElementById('accent-gold-label').textContent = this.value;
+           });
+           document.getElementById('light-bg-input').addEventListener('input', function() {
+               document.getElementById('light-bg-label').textContent = this.value;
+           });
+           document.getElementById('text-dark-input').addEventListener('input', function() {
+               document.getElementById('text-dark-label').textContent = this.value;
+           });
+           
+           // Image uploads
+           document.getElementById('product-image-input').addEventListener('change', function(e) {
+               previewImage(e.target, 'product-image-preview', 'product-upload-text');
+           });
+           
+           document.getElementById('logo-image-input').addEventListener('change', function(e) {
+               previewImage(e.target, 'logo-preview', 'logo-upload-text');
+           });
+           
+           // Update logo
+           document.getElementById('update-logo-btn').addEventListener('click', updateLogo);
+           
+           // Settings management
+           document.getElementById('change-email-btn').addEventListener('click', changeEmail);
+           document.getElementById('change-password-btn').addEventListener('click', changePassword);
+           
+           // Product price input validation
+           document.getElementById('product-price-input').addEventListener('input', function(e) {
+               // استبدال الأرقام العربية بأرقام إنجليزية
+               let value = e.target.value;
+               value = value.replace(/[٠١٢٣٤٥٦٧٨٩]/g, function(d) {
+                   return d.charCodeAt(0) - 1632; // تحويل الرقم العربي إلى إنجليزي
+               });
+               
+               // إزالة أي أحرف غير رقمية أو النقطة العشرية
+               value = value.replace(/[^\d.]/g, '');
+               
+               // التأكد من وجود نقطة عشرية واحدة فقط
+               const parts = value.split('.');
+               if (parts.length > 2) {
+                   value = parts[0] + '.' + parts.slice(1).join('');
+               }
+               
+               e.target.value = value;
+           });
+       }
+       
+       // UI Management
+       function showView(view) {
+           loginForm.style.display = view === 'login' ? 'block' : 'none';
+           adminPanel.style.display = view === 'admin' ? 'block' : 'none';
+           
+           if (view === 'admin') {
+               loadAdminData();
+           }
+       }
+       
+       function setAdminTab(tab) {
+           adminTab = tab;
+           
+           // Update tab buttons
+           document.querySelectorAll('.admin-tab').forEach(t => {
+               t.classList.toggle('active', t.getAttribute('data-tab') === tab);
+           });
+           
+           // Show tab content
+           document.querySelectorAll('.tab-content').forEach(content => {
+               content.classList.toggle('active', content.id === `${tab}-tab`);
+           });
+           
+           if (tab === 'products') {
+               loadProductSectionOptions();
+           } else if (tab === 'colors') {
+               loadColorInputs();
+           } else if (tab === 'social') {
+               loadSocialMediaTable();
+           } else if (tab === 'settings') {
+               // Load current admin email
+               document.getElementById('admin-email').value = adminCredentials.email;
+           }
+       }
+       
+       // Authentication
+       function handleLogin() {
+           const email = document.getElementById('email').value.trim();
+           const password = document.getElementById('password').value.trim();
+           
+           if (email === adminCredentials.email && password === adminCredentials.password) {
+               isLoggedIn = true;
+               saveToStorage();
+               showView('admin');
+               
+               // Clear form
+               document.getElementById('email').value = '';
+               document.getElementById('password').value = '';
+           } else {
+               alert('البريد الإلكتروني أو كلمة المرور غير صحيحة');
+           }
+       }
+       
+       function handleLogout() {
+           isLoggedIn = false;
+           saveToStorage();
+           showView('login');
+       }
+       
+       // Admin Panel Functions
+       function loadAdminData() {
+           loadSectionsTable();
+           loadProductsTable();
+           loadProductSectionOptions();
+           loadSocialMediaTable();
+       }
+       
+       function loadSectionsTable() {
+           const tableBody = document.getElementById('sections-table-body');
+           tableBody.innerHTML = '';
+           
+           sections.forEach((section, index) => {
+               const productCount = products.filter(p => p.sectionId === section.id).length;
+               const row = document.createElement('tr');
+               row.innerHTML = `
+                   <td><strong>${index + 1}</strong></td>
+                   <td>${section.name}</td>
+                   <td><span style="background: var(--accent-gold); color: white; padding: 4px 8px; border-radius: 20px; font-size: 12px; font-weight: 600;">${productCount}</span></td>
+                   <td>
+                       <div class="table-actions">
+                           <button class="btn btn-secondary btn-sm edit-section-btn" data-id="${section.id}">
+                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                   <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                               </svg>
+                           </button>
+                           <button class="btn btn-danger btn-sm delete-section-btn" data-id="${section.id}">
+                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                   <polyline points="3,6 5,6 21,6"></polyline>
+                                   <path d="m19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2V6"></path>
+                               </svg>
+                           </button>
+                       </div>
+                   </td>
+               `;
+               tableBody.appendChild(row);
+           });
+           
+           // Add event listeners
+           document.querySelectorAll('.edit-section-btn').forEach(btn => {
+               btn.addEventListener('click', function() {
+                   const sectionId = parseInt(this.getAttribute('data-id'));
+                   editSection(sectionId);
+               });
+           });
+           
+           document.querySelectorAll('.delete-section-btn').forEach(btn => {
+               btn.addEventListener('click', function() {
+                   const sectionId = parseInt(this.getAttribute('data-id'));
+                   deleteSection(sectionId);
+               });
+           });
+       }
+       
+       function loadProductsTable() {
+           const tableBody = document.getElementById('products-table-body');
+           tableBody.innerHTML = '';
+           
+           products.forEach((product, index) => {
+               const section = sections.find(s => s.id === product.sectionId);
+               const row = document.createElement('tr');
+               row.innerHTML = `
+                   <td><strong>${index + 1}</strong></td>
+                   <td>${product.name}</td>
+                   <td><strong>${product.price} ريال</strong></td>
+                   <td><span style="background: var(--light-brown); color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">${section ? section.name : 'غير محدد'}</span></td>
+                   <td>
+                       <div class="table-actions">
+                           <button class="btn btn-secondary btn-sm edit-product-btn" data-id="${product.id}">
+                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                   <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                               </svg>
+                           </button>
+                           <button class="btn btn-danger btn-sm delete-product-btn" data-id="${product.id}">
+                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                   <polyline points="3,6 5,6 21,6"></polyline>
+                                   <path d="m19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0 0 1,2,2V6"></path>
+                               </svg>
+                           </button>
+                       </div>
+                   </td>
+               `;
+               tableBody.appendChild(row);
+           });
+           
+           // Add event listeners
+           document.querySelectorAll('.edit-product-btn').forEach(btn => {
+               btn.addEventListener('click', function() {
+                   const productId = parseInt(this.getAttribute('data-id'));
+                   editProduct(productId);
+               });
+           });
+           
+           document.querySelectorAll('.delete-product-btn').forEach(btn => {
+               btn.addEventListener('click', function() {
+                   const productId = parseInt(this.getAttribute('data-id'));
+                   deleteProduct(productId);
+               });
+           });
+       }
+       
+       function loadSocialMediaTable() {
+           const tableBody = document.getElementById('social-table-body');
+           tableBody.innerHTML = '';
+           
+           socialMedia.forEach((social, index) => {
+               const platformName = getPlatformName(social.platform);
+               const row = document.createElement('tr');
+               row.innerHTML = `
+                   <td><strong>${index + 1}</strong></td>
+                   <td><span style="background: var(--light-brown); color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;">${platformName}</span></td>
+                   <td>${social.url}</td>
+                   <td>
+                       <div class="table-actions">
+                           <button class="btn btn-secondary btn-sm edit-social-btn" data-id="${social.id}">
+                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                   <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                               </svg>
+                           </button>
+                           <button class="btn btn-danger btn-sm delete-social-btn" data-id="${social.id}">
+                               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                   <polyline points="3,6 5,6 21,6"></polyline>
+                                   <path d="m19,6v14a2,2,0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2 0 0 1,2,2V6"></path>
+                               </svg>
+                           </button>
+                       </div>
+                   </td>
+               `;
+               tableBody.appendChild(row);
+           });
+           
+           // Add event listeners
+           document.querySelectorAll('.edit-social-btn').forEach(btn => {
+               btn.addEventListener('click', function() {
+                   const socialId = parseInt(this.getAttribute('data-id'));
+                   editSocialMedia(socialId);
+               });
+           });
+           
+           document.querySelectorAll('.delete-social-btn').forEach(btn => {
+               btn.addEventListener('click', function() {
+                   const socialId = parseInt(this.getAttribute('data-id'));
+                   deleteSocialMedia(socialId);
+               });
+           });
+       }
+       
+       function getPlatformName(platform) {
+           switch(platform) {
+               case 'instagram': return 'إنستقرام';
+               case 'snapchat': return 'سناب شات';
+               case 'whatsapp': return 'واتساب';
+               case 'twitter': return 'تويتر';
+               case 'facebook': return 'فيسبوك';
+               case 'tiktok': return 'تيك توك';
+               default: return platform;
+           }
+       }
+       
+       function loadProductSectionOptions() {
+           const sectionSelect = document.getElementById('product-section-input');
+           sectionSelect.innerHTML = '<option value="">اختر القسم</option>';
+           
+           sections.forEach(section => {
+               const option = document.createElement('option');
+               option.value = section.id;
+               option.textContent = section.name;
+               sectionSelect.appendChild(option);
+           });
+       }
+       
+       // Colors Management
+       function updateColors() {
+           colors = {
+               primaryBrown: document.getElementById('primary-brown-input').value,
+               lightBrown: document.getElementById('light-brown-input').value,
+               accentGold: document.getElementById('accent-gold-input').value,
+               lightBg: document.getElementById('light-bg-input').value,
+               textDark: document.getElementById('text-dark-input').value
+           };
+           
+           saveToStorage();
+           
+           showSuccessMessage('colors-success');
+       }
+       
+       function resetColors() {
+           colors = {...initialColors};
+           saveToStorage();
+           loadColorInputs();
+           
+           showSuccessMessage('colors-success');
+       }
+       
+       function loadColorInputs() {
+           document.getElementById('primary-brown-input').value = colors.primaryBrown;
+           document.getElementById('light-brown-input').value = colors.lightBrown;
+           document.getElementById('accent-gold-input').value = colors.accentGold;
+           document.getElementById('light-bg-input').value = colors.lightBg;
+           document.getElementById('text-dark-input').value = colors.textDark;
+           
+           document.getElementById('primary-brown-label').textContent = colors.primaryBrown;
+           document.getElementById('light-brown-label').textContent = colors.lightBrown;
+           document.getElementById('accent-gold-label').textContent = colors.accentGold;
+           document.getElementById('light-bg-label').textContent = colors.lightBg;
+           document.getElementById('text-dark-label').textContent = colors.textDark;
+       }
+       
+       // Section Management
+       function addSection() {
+           const nameInput = document.getElementById('section-name-input');
+           const name = nameInput.value.trim();
+           
+           if (!name) {
+               alert('الرجاء إدخال اسم القسم');
+               return;
+           }
+           
+           // Check if section name already exists
+           if (sections.some(s => s.name === name)) {
+               alert('اسم القسم موجود بالفعل');
+               return;
+           }
+           
+           const newSection = {
+               id: sections.length > 0 ? Math.max(...sections.map(s => s.id)) + 1 : 1,
+               name: name
+           };
+           
+           sections.push(newSection);
+           saveToStorage();
+           
+           // Reset form
+           nameInput.value = '';
+           
+           // Update UI
+           loadSectionsTable();
+           loadProductSectionOptions();
+           
+           showSuccessMessage('section-success');
+       }
+       
+       function editSection(id) {
+           const section = sections.find(s => s.id === id);
+           if (!section) return;
+           
+           editingSection = section;
+           document.getElementById('section-name-input').value = section.name;
+           
+           // Show update and cancel buttons
+           document.getElementById('add-section-btn').classList.add('d-none');
+           document.getElementById('update-section-btn').classList.remove('d-none');
+           document.getElementById('cancel-section-btn').classList.remove('d-none');
+       }
+       
+       function updateSection() {
+           const nameInput = document.getElementById('section-name-input');
+           const name = nameInput.value.trim();
+           
+           if (!name) {
+               alert('الرجاء إدخال اسم القسم');
+               return;
+           }
+           
+           // Check if section name already exists (excluding current section)
+           if (sections.some(s => s.name === name && s.id !== editingSection.id)) {
+               alert('اسم القسم موجود بالفعل');
+               return;
+           }
+           
+           const sectionIndex = sections.findIndex(s => s.id === editingSection.id);
+           if (sectionIndex !== -1) {
+               sections[sectionIndex].name = name;
+               saveToStorage();
+               
+               // Reset form
+               resetSectionForm();
+               
+               // Update UI
+               loadSectionsTable();
+               loadProductSectionOptions();
+               
+               showSuccessMessage('section-success');
+           }
+       }
+       
+       function cancelSectionEdit() {
+           resetSectionForm();
+       }
+       
+       function resetSectionForm() {
+           document.getElementById('section-name-input').value = '';
+           editingSection = null;
+           
+           document.getElementById('add-section-btn').classList.remove('d-none');
+           document.getElementById('update-section-btn').classList.add('d-none');
+           document.getElementById('cancel-section-btn').classList.add('d-none');
+       }
+       
+       function deleteSection(id) {
+           const section = sections.find(s => s.id === id);
+           const productCount = products.filter(p => p.sectionId === id).length;
+           
+           let confirmMessage = `هل أنت متأكد من حذف قسم "${section.name}"؟`;
+           if (productCount > 0) {
+               confirmMessage += `\n\nسيتم حذف ${productCount} منتج مرتبط بهذا القسم.`;
+           }
+           
+           if (confirm(confirmMessage)) {
+               sections = sections.filter(s => s.id !== id);
+               products = products.filter(p => p.sectionId !== id);
+               saveToStorage();
+               
+               // Update UI
+               loadSectionsTable();
+               loadProductsTable();
+               loadProductSectionOptions();
+               
+               showSuccessMessage('section-success');
+           }
+       }
+       
+       // Product Management
+       function addProduct() {
+           const name = document.getElementById('product-name-input').value.trim();
+           const price = parseFloat(document.getElementById('product-price-input').value);
+           const sectionId = parseInt(document.getElementById('product-section-input').value);
+           const imageSrc = document.getElementById('product-image-preview').src;
+           
+           if (!name || isNaN(price) || !sectionId || !imageSrc) {
+               alert('الرجاء ملء جميع الحقول المطلوبة');
+               return;
+           }
+           
+           if (price <= 0) {
+               alert('يجب أن يكون السعر أكبر من صفر');
+               return;
+           }
+           
+           const newProduct = {
+               id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1,
+               name: name,
+               price: price,
+               sectionId: sectionId,
+               image: imageSrc
+           };
+           
+           products.push(newProduct);
+           saveToStorage();
+           
+           // Reset form
+           resetProductForm();
+           
+           // Update UI
+           loadProductsTable();
+           loadSectionsTable(); // Update product counts
+           
+           showSuccessMessage('product-success');
+       }
+       
+       function editProduct(id) {
+           const product = products.find(p => p.id === id);
+           if (!product) return;
+           
+           editingProduct = product;
+           document.getElementById('product-name-input').value = product.name;
+           document.getElementById('product-price-input').value = product.price;
+           document.getElementById('product-section-input').value = product.sectionId;
+           
+           const productImagePreview = document.getElementById('product-image-preview');
+           productImagePreview.src = product.image;
+           productImagePreview.classList.add('show');
+           document.getElementById('product-upload-text').classList.add('hide');
+           
+           // Show update and cancel buttons
+           document.getElementById('add-product-btn').classList.add('d-none');
+           document.getElementById('update-product-btn').classList.remove('d-none');
+           document.getElementById('cancel-product-btn').classList.remove('d-none');
+       }
+       
+       function updateProduct() {
+           const name = document.getElementById('product-name-input').value.trim();
+           const price = parseFloat(document.getElementById('product-price-input').value);
+           const sectionId = parseInt(document.getElementById('product-section-input').value);
+           const imageSrc = document.getElementById('product-image-preview').src;
+           
+           if (!name || isNaN(price) || !sectionId || !imageSrc) {
+               alert('الرجاء ملء جميع الحقول المطلوبة');
+               return;
+           }
+           
+           if (price <= 0) {
+               alert('يجب أن يكون السعر أكبر من صفر');
+               return;
+           }
+           
+           const productIndex = products.findIndex(p => p.id === editingProduct.id);
+           if (productIndex !== -1) {
+               products[productIndex] = {
+                   ...products[productIndex],
+                   name: name,
+                   price: price,
+                   sectionId: sectionId,
+                   image: imageSrc
+               };
+               
+               saveToStorage();
+               
+               // Reset form
+               resetProductForm();
+               
+               // Update UI
+               loadProductsTable();
+               loadSectionsTable(); // Update product counts
+               
+               showSuccessMessage('product-success');
+           }
+       }
+       
+       function cancelProductEdit() {
+           resetProductForm();
+       }
+       
+       function resetProductForm() {
+           document.getElementById('product-name-input').value = '';
+           document.getElementById('product-price-input').value = '';
+           document.getElementById('product-section-input').value = '';
+           
+           const productImagePreview = document.getElementById('product-image-preview');
+           productImagePreview.src = '';
+           productImagePreview.classList.remove('show');
+           document.getElementById('product-upload-text').classList.remove('hide');
+           
+           editingProduct = null;
+           
+           document.getElementById('add-product-btn').classList.remove('d-none');
+           document.getElementById('update-product-btn').classList.add('d-none');
+           document.getElementById('cancel-product-btn').classList.add('d-none');
+       }
+       
+       function deleteProduct(id) {
+           const product = products.find(p => p.id === id);
+           
+           if (confirm(`هل أنت متأكد من حذف "${product.name}"؟`)) {
+               products = products.filter(p => p.id !== id);
+               saveToStorage();
+               
+               // Update UI
+               loadProductsTable();
+               loadSectionsTable(); // Update product counts
+               
+               showSuccessMessage('product-success');
+           }
+       }
+       
+       // Social Media Management
+       function addSocialMedia() {
+           const platform = document.getElementById('social-platform-input').value;
+           const url = document.getElementById('social-url-input').value.trim();
+           
+           if (!platform || !url) {
+               alert('الرجاء ملء جميع الحقول المطلوبة');
+               return;
+           }
+           
+           // Format URL based on platform
+           let formattedUrl = url;
+           if (platform === 'whatsapp' && !url.startsWith('https://')) {
+               formattedUrl = `https://wa.me/${url.replace(/\D/g, '')}`;
+           } else if (platform === 'instagram' && !url.startsWith('https://')) {
+               formattedUrl = `https://instagram.com/${url}`;
+           } else if (platform === 'snapchat' && !url.startsWith('https://')) {
+               formattedUrl = `https://snapchat.com/add/${url}`;
+           } else if (platform === 'twitter' && !url.startsWith('https://')) {
+               formattedUrl = `https://twitter.com/${url}`;
+           } else if (platform === 'facebook' && !url.startsWith('https://')) {
+               formattedUrl = `https://facebook.com/${url}`;
+           } else if (platform === 'tiktok' && !url.startsWith('https://')) {
+               formattedUrl = `https://tiktok.com/@${url}`;
+           }
+           
+           const newSocialMedia = {
+               id: socialMedia.length > 0 ? Math.max(...socialMedia.map(s => s.id)) + 1 : 1,
+               platform: platform,
+               url: formattedUrl
+           };
+           
+           socialMedia.push(newSocialMedia);
+           saveToStorage();
+           
+           // Reset form
+           resetSocialMediaForm();
+           
+           // Update UI
+           loadSocialMediaTable();
+           
+           showSuccessMessage('social-success');
+       }
+       
+       function editSocialMedia(id) {
+           const social = socialMedia.find(s => s.id === id);
+           if (!social) return;
+           
+           editingSocial = social;
+           document.getElementById('social-platform-input').value = social.platform;
+           document.getElementById('social-url-input').value = social.url;
+           
+           // Show update and cancel buttons
+           document.getElementById('add-social-btn').classList.add('d-none');
+           document.getElementById('update-social-btn').classList.remove('d-none');
+           document.getElementById('cancel-social-btn').classList.remove('d-none');
+       }
+       
+       function updateSocialMedia() {
+           const platform = document.getElementById('social-platform-input').value;
+           const url = document.getElementById('social-url-input').value.trim();
+           
+           if (!platform || !url) {
+               alert('الرجاء ملء جميع الحقول المطلوبة');
+               return;
+           }
+           
+           // Format URL based on platform
+           let formattedUrl = url;
+           if (platform === 'whatsapp' && !url.startsWith('https://')) {
+               formattedUrl = `https://wa.me/${url.replace(/\D/g, '')}`;
+           } else if (platform === 'instagram' && !url.startsWith('https://')) {
+               formattedUrl = `https://instagram.com/${url}`;
+           } else if (platform === 'snapchat' && !url.startsWith('https://')) {
+               formattedUrl = `https://snapchat.com/add/${url}`;
+           } else if (platform === 'twitter' && !url.startsWith('https://')) {
+               formattedUrl = `https://twitter.com/${url}`;
+           } else if (platform === 'facebook' && !url.startsWith('https://')) {
+               formattedUrl = `https://facebook.com/${url}`;
+           } else if (platform === 'tiktok' && !url.startsWith('https://')) {
+               formattedUrl = `https://tiktok.com/@${url}`;
+           }
+           
+           const socialIndex = socialMedia.findIndex(s => s.id === editingSocial.id);
+           if (socialIndex !== -1) {
+               socialMedia[socialIndex] = {
+                   ...socialMedia[socialIndex],
+                   platform: platform,
+                   url: formattedUrl
+               };
+               
+               saveToStorage();
+               
+               // Reset form
+               resetSocialMediaForm();
+               
+               // Update UI
+               loadSocialMediaTable();
+               
+               showSuccessMessage('social-success');
+           }
+       }
+       
+       function cancelSocialMediaEdit() {
+           resetSocialMediaForm();
+       }
+       
+       function resetSocialMediaForm() {
+           document.getElementById('social-platform-input').value = '';
+           document.getElementById('social-url-input').value = '';
+           
+           editingSocial = null;
+           
+           document.getElementById('add-social-btn').classList.remove('d-none');
+           document.getElementById('update-social-btn').classList.add('d-none');
+           document.getElementById('cancel-social-btn').classList.add('d-none');
+       }
+       
+       function deleteSocialMedia(id) {
+           const social = socialMedia.find(s => s.id === id);
+           
+           if (confirm(`هل أنت متأكد من حذف "${getPlatformName(social.platform)}"؟`)) {
+               socialMedia = socialMedia.filter(s => s.id !== id);
+               saveToStorage();
+               
+               // Update UI
+               loadSocialMediaTable();
+               
+               showSuccessMessage('social-success');
+           }
+       }
+       
+       // Logo Management
+       function updateLogo() {
+           const newLogoSrc = document.getElementById('logo-preview').src;
+           if (!newLogoSrc) {
+               alert('الرجاء اختيار صورة للشعار');
+               return;
+           }
+           
+           logoImage = newLogoSrc;
+           saveToStorage();
+           
+           showSuccessMessage('logo-success');
+       }
+       
+       // Settings Management
+       function changeEmail() {
+           const newEmail = document.getElementById('admin-email').value.trim();
+           
+           if (!newEmail) {
+               alert('الرجاء إدخال بريد إلكتروني صحيح');
+               return;
+           }
+           
+           // Simple email validation
+           const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+           if (!emailRegex.test(newEmail)) {
+               alert('الرجاء إدخال بريد إلكتروني صحيح');
+               return;
+           }
+           
+           // Update admin credentials
+           adminCredentials.email = newEmail;
+           saveToStorage();
+           
+           showSuccessMessage('email-success');
+       }
+       
+       function changePassword() {
+           const currentPassword = document.getElementById('current-password').value;
+           const newPassword = document.getElementById('new-password').value;
+           const confirmPassword = document.getElementById('confirm-password').value;
+           
+           if (!currentPassword || !newPassword || !confirmPassword) {
+               alert('الرجاء ملء جميع الحقول');
+               return;
+           }
+           
+           if (currentPassword !== adminCredentials.password) {
+               alert('كلمة المرور الحالية غير صحيحة');
+               return;
+           }
+           
+           if (newPassword !== confirmPassword) {
+               alert('كلمة المرور الجديدة وتأكيدها غير متطابقين');
+               return;
+           }
+           
+           if (newPassword.length < 6) {
+               alert('يجب أن تكون كلمة المرور 6 أحرف على الأقل');
+               return;
+           }
+           
+           // Update admin credentials
+           adminCredentials.password = newPassword;
+           saveToStorage();
+           
+           // Clear form
+           document.getElementById('current-password').value = '';
+           document.getElementById('new-password').value = '';
+           document.getElementById('confirm-password').value = '';
+           
+           showSuccessMessage('settings-success');
+       }
+       
+       // Utility Functions
+       function previewImage(input, previewId, textId) {
+           if (input.files && input.files[0]) {
+               const reader = new FileReader();
+               
+               reader.onload = function(e) {
+                   const preview = document.getElementById(previewId);
+                   preview.src = e.target.result;
+                   preview.classList.add('show');
+                   
+                   if (textId) {
+                       document.getElementById(textId).classList.add('hide');
+                   }
+               };
+               
+               reader.readAsDataURL(input.files[0]);
+           }
+       }
+       
+       function showSuccessMessage(messageId) {
+           const message = document.getElementById(messageId);
+           if (message) {
+               message.classList.add('show');
+               setTimeout(() => {
+                   message.classList.remove('show');
+               }, 3000);
+           }
+       }
+       
+       // Initialize the application
+       window.addEventListener('load', function() {
+           // Small delay to ensure everything is loaded
+           setTimeout(() => {
+               if (isLoggedIn) {
+                   loadColorInputs();
+               }
+           }, 100);
+       });
+       
+       // Auto-save on window unload
+       window.addEventListener('beforeunload', function() {
+           saveToStorage();
+       });
+   </script>
+</body>
+</html>
